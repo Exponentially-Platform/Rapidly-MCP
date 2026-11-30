@@ -9,12 +9,14 @@ Most teams have more ideas than time to test them. Rapidly compares the ideas th
 
 ## Run it
 
-1. Call `list_ideas` to see the team's saved ideas and their stages.
-2. Call `choose_next_idea`. It reads the saved ideas without changing them.
-3. Show the user the recommended idea, the evidence gap it closes and why it beat the others. Include the runner-up and what would change the order.
-4. If the user agrees, offer to continue with the `test-an-idea` skill for that idea, using its `project_id`.
+1. Call `choose_next_idea`. It reads the team's saved ideas without changing them, by default the 50 most recently updated. It returns `selected_project` and every candidate with its scores, `evidence_gaps`, `uncertainty`, `rationale` and a suggested `next_call`.
+2. Show the user the recommended idea, the evidence gap it closes and why it ranked first. Include the runner-up and what would change the order. Give the link to each idea you name, `project.project_url`.
+3. If the user agrees, follow the candidate's `next_call`:
+   - `test_idea`: the idea's Canvas, hypothesis or experiments aren't finished. Continue with the `test-an-idea` skill and its `project_id`.
+   - `get_idea`: the recommended experiment is ready to run. Show its build prompt and pass mark so the team can run it.
+   - `decide_idea`: new results haven't been interpreted yet. Continue with the `record-a-test-result` skill from the decision step.
 
 ## What to tell the user
 
-- The ranking is based on what's saved in Rapidly. Ideas with no hypothesis or experiment yet will show bigger gaps.
+- The ranking is based on what's saved in Rapidly. An idea with a ready experiment and no results ranks highest, then one with new results that haven't been interpreted. An idea with an up-to-date decision ranks lowest.
 - Picking an idea doesn't fund it. It decides what to test next.

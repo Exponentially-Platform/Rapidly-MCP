@@ -10,15 +10,15 @@ Rapidly applies Pretotyping, Alberto Savoia's method for testing demand before y
 ## Run it
 
 1. Check that the Rapidly tools are available, for example `test_idea` and `find_ideas`. If they aren't, run the `setup` skill first.
-2. If the user has an idea, call `test_idea` with the idea in their words: who the customer is, the problem and the proposed change. Add any facts, sources and constraints they've already given you.
-3. If the user has a company but no idea yet, call `find_ideas` with a short brief that includes the company name and website. Use the number of ideas they asked for, or one. Then call `test_idea` for each idea they want to test.
-4. When `test_idea` returns `status: in_progress`, call it again straight away with the same `project_id`. Keep going until it returns `complete` or a clearly explained `incomplete` result. Don't ask the user which stage to run or whether to save. Rapidly saves each stage itself.
-5. Show the user the recommended first experiment, its pass mark, its go and no-go rule, and the build prompt exactly as Rapidly returned it. Mention that the other experiment options are saved with the idea.
+2. If the user has an idea, call `test_idea` with `idea_text`: the idea in their words, up to 5,000 characters. Include who the customer is, the problem and the proposed change, plus any facts, sources and constraints they've already given you.
+3. If the user has a company but no idea yet, call `find_ideas` with a `brief` that includes the company name and website, and a `count` of the ideas they asked for, or one. Each saved idea uses one idea from the account's allowance. If Rapidly returns `allowance_insufficient`, nothing was charged: tell the user how many are left and ask before trying a smaller count. Then call `test_idea` with the `project_id` of each idea they want to test.
+4. When `test_idea` returns `status: in_progress`, make the call in `next_call` straight away: `test_idea` again with the same `project_id`. Keep going until it returns `status: complete`. Don't ask the user which stage to run or whether to save. Rapidly saves each stage itself. If a call returns an error, explain it plainly. The saved stages stay saved, and the same `project_id` resumes from the first missing one.
+5. Show the user the recommended first experiment, its pass mark, its go and no-go rule, and the build prompt exactly as Rapidly returned it. Give them the idea's link, `project.project_url`. Mention that the other experiment options are saved with the idea.
 
 ## What to tell the user
 
 - The pass mark is a proposal to test, not evidence. Real customers provide the evidence.
-- Next step: build the test asset from the build prompt, put it in front of real customers, then come back with what happened. The `record-a-test-result` skill takes it from there.
+- Next step: build the test asset from the build prompt and put it in front of real customers. Then come back with what they did. Rapidly records the result against the experiment and recommends whether to continue, change or stop. The `record-a-test-result` skill takes it from there.
 - Generated facts and cited sources need a human check before anyone relies on them.
 
 Don't expand the build prompt into a full product, dashboard or launch plan. The point is the smallest test that could change the decision.
