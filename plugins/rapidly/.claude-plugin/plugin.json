@@ -1,7 +1,7 @@
 {
   "name": "rapidly",
   "displayName": "Rapidly",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Test the idea before you build it. Rapidly turns an idea into a Lean Canvas, a measurable hypothesis and Pretotyping experiments, then returns a build prompt for the smallest test worth running.",
   "author": {
     "name": "Exponentially",
@@ -18,5 +18,10 @@
     "lean canvas",
     "hypothesis",
     "product discovery"
-  ]
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/Exponentially-Platform/Rapidly-MCP/blob/main/docs/quickstart.md",
+  "supportUrl": "https://www.rapidly.co/support",
+  "privacyPolicyUrl": "https://www.rapidly.co/privacy",
+  "termsOfServiceUrl": "https://www.rapidly.co/terms"
 }
