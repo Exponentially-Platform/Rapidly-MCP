@@ -16,7 +16,7 @@ Rapidly should save three ideas, then take each one through its Canvas, hypothes
 Ask Rapidly to generate [one or more] ideas for [company name] using [website URL]. Focus on [optional customer, problem or opportunity].
 ```
 
-Including the company website gives Rapidly a clear place to start its research. It should save and return the number of grounded ideas you asked for, with cited public sources. Ask for more than one only when you want alternatives. A trial includes five new ideas.
+Including the company website gives Rapidly a clear place to start its research. It should save and return the number of grounded ideas you asked for, from 1 to 20, each with up to three cited public sources. Ask for more than one only when you want alternatives. A trial includes five new ideas.
 
 ## Test an idea you already have
 
@@ -51,6 +51,16 @@ The Canvas, hypothesis and experiment stages are all part of the same idea. They
 Copy the final build prompt into the agent or development tool you want to use for the asset.
 
 Rapidly designs the experiment and build prompt. The other agent builds the asset. Review the asset before showing it to customers.
+
+## Record what customers did
+
+After the test has run, bring back what happened:
+
+```text
+Record this result in Rapidly for [idea name or link]: [number] of [number] visitors [took the action] between [start date] and [end date]. Then ask Rapidly whether to continue, change or stop.
+```
+
+Rapidly appends the result to the experiment without overwriting earlier results. With a count of people who acted out of people who saw the test, it also marks the experiment complete and works out whether it passed its pass mark. It then saves an advisory continue, change or stop recommendation with its reasoning. The team makes the decision. Rapidly doesn't stop or close the idea on its own.
 
 ## Review a team portfolio
 

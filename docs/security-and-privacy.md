@@ -9,6 +9,8 @@ Rapidly supports:
 - a personal token created during new-customer onboarding;
 - OAuth, where the user chooses a Rapidly team and approves access.
 
+For OAuth, Rapidly publishes the standard discovery documents at `https://www.rapidly.co/.well-known/oauth-protected-resource/mcp` and `https://www.rapidly.co/.well-known/oauth-authorization-server`. Agents can register with dynamic client registration or a client ID metadata document. Sign-in uses PKCE with S256. The approval screen lists the access requested, such as **Read your ideas** or **Create and update your experiments**.
+
 Personal tokens are shown once and stored as a hash. Keep tokens out of repositories, prompts, screenshots, tickets and shared shell history.
 
 ## Team access

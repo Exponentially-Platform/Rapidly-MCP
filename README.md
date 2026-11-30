@@ -40,13 +40,15 @@ Rapidly is useful because the method is already there. For one idea, the core ru
 
 Your agent handles that complete run through `test_idea`. The other experiment options stay saved with the idea, ready to use later. [See the seven standard tools and three advanced method tools](docs/tools.md).
 
-Successful work is also saved with the idea in your Rapidly team instead of disappearing in a chat thread. You can bring the result back later and decide whether to fund it, fix it, stop it or run another test.
+Successful work is also saved with the idea in your Rapidly team instead of disappearing in a chat thread. Each result links to the idea in Rapidly. When the test has run, bring back what customers did: Rapidly records it against the experiment and recommends whether to continue, change or stop.
 
 The method combines Alberto Savoia's Pretotyping with our own practice through [4,000+ experiments with client teams](https://www.exponentially.com/) and 200+ workshops.
 
 ## Install the Rapidly plugin
 
 The plugin bundles the Rapidly MCP connection with four skills that tell your agent when and how to use it: test an idea, record a test result, choose the next idea, and setup.
+
+The plugin runs no code on your computer. Its only connection is `https://www.rapidly.co/mcp`, signed in with OAuth. What your agent sends in a Rapidly tool call, such as your idea, its context and your test results, goes to Rapidly and is saved to your Rapidly team. See [Security and privacy](docs/security-and-privacy.md).
 
 In Claude Code:
 
@@ -73,9 +75,9 @@ The plugin lives in [plugins/rapidly](plugins/rapidly). [`scripts/package-openai
 
 ### If you're new to Rapidly
 
-Open [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp) and enter your name, email and team name. Rapidly creates the account and team, then shows your personal token once.
+In ChatGPT or Claude, connect from [Rapidly in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a8e5b049a408191aad1429cca54f2cf) or [Rapidly in the Claude directory](https://claude.ai/directory/www-rapidly-co) and create your account when Rapidly opens. You don't need a token.
 
-The page gives you copy-ready setup for Codex CLI and Claude Code. Follow the steps, start a fresh conversation and you're ready to try an idea.
+For Codex CLI or Claude Code, open [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp). Paste the copy-ready setup into a fresh terminal and leave it waiting. Then enter your name, email and team name. Rapidly creates the account and team, then shows your personal token once for the terminal. Start a fresh conversation and you're ready to try an idea.
 
 ### If you already use Rapidly
 
@@ -147,7 +149,7 @@ Email [hello@rapidly.co](mailto:hello@rapidly.co) with the subject `Rapidly MCP 
 ## Current limits
 
 - A trial includes five new ideas. Taking one idea through its Canvas, hypothesis and experiments still counts as one idea.
-- Paid plans include ten ideas per paid seat per calendar month.
+- Paid self-serve plans include 1,000 new ideas per paid seat each calendar month.
 - Need more? Email [hello@rapidly.co](mailto:hello@rapidly.co) to discuss the right next step for your team.
 - Generated facts, cited sources and proposed targets need human review before use.
 

@@ -60,7 +60,9 @@ When the user asks:
 Ask Rapidly for three ideas for [company], focused on [opportunity], and fully test all three in one go.
 ```
 
-Call `find_ideas` once with a count of three. Then run `test_idea` for each returned project, immediately repeating it with that `project_id` while Rapidly reports `status: in_progress`. Do not stop after generating the ideas or experiments. Return the completed results with one recommended first test and its build prompt for each idea.
+Call `find_ideas` once with a `brief` and a `count` of three. Each saved idea uses one idea from the account's allowance. If Rapidly returns `allowance_insufficient`, nothing was charged: tell the user how many ideas are left and ask before retrying with a smaller count.
+
+Then run `test_idea` for each returned `project_id`, immediately repeating it while Rapidly reports `status: in_progress`. Do not stop after generating the ideas or experiments. Return the completed results with one recommended first test, its build prompt and the idea's `project_url` for each idea.
 
 ## Run one idea
 
@@ -70,11 +72,22 @@ Start with:
 Ask Rapidly to test this idea: [describe the customer, problem and proposed change].
 ```
 
-Call `test_idea` with the user's idea. If Rapidly returns `status: in_progress`, immediately call `test_idea` again with the returned `project_id`. Continue until it returns `status: complete` or a safe, clearly explained `status: incomplete` result.
+Call `test_idea` with the user's idea as `idea_text`, up to 5,000 characters. If Rapidly returns `status: in_progress`, immediately make the call in `next_call`: `test_idea` again with the returned `project_id`. Continue until it returns `status: complete`. If a call returns an error instead, explain it to the user in plain words; the stages already saved stay saved, and the same `project_id` resumes from the first missing one.
+
+If the user gives you a Rapidly link rather than a project ID, call `list_ideas` and match the link to an idea's `project_url` to find its `project_id`.
 
 Don't ask the user which stage to run, whether to save, or how to manage continuation. Rapidly saves each stage automatically. A completed first run returns the Canvas, hypothesis, every saved experiment option, one recommended first experiment and its build prompt.
 
-Return Rapidly's final build prompt without expanding it into a product, dashboard or other collateral. The user should review the proposed targets and sources before building or running the experiment.
+Return Rapidly's final build prompt without expanding it into a product, dashboard or other collateral, and give the user the idea's `project_url`. The user should review the proposed targets and sources before building or running the experiment.
+
+## After the test has run
+
+When the user comes back with what customers did:
+
+1. Call `get_idea` with the `project_id` to find the `experiment_id` of the test they ran.
+2. Call `record_test_result` with that `experiment_id`, an `observation` of what actually happened and, where there are numbers, a `numerator` and `denominator` (for example 12 sign-ups from 240 visitors). Never invent evidence.
+3. Call `decide_idea` with the `project_id`. Rapidly saves an advisory recommendation to continue, change or stop, with its interpretation and reasoning.
+4. Show the user the result against the pass mark, the recommendation and the idea's `project_url`.
 
 Use `https://www.rapidly.co/mcp/?catalog=advanced` only when the user explicitly wants direct Canvas, hypothesis or experiment-stage control.
 
