@@ -5,7 +5,7 @@
   "cloudEndpoint": "https://www.rapidly.co/mcp",
   "description": "Test ideas before building. Rapidly turns an idea into a Lean Canvas, measurable hypothesis, pass mark, and the smallest Pretotyping experiment worth running.",
   "homepage": "https://www.rapidly.co/rapidly-mcp",
-  "icon": "https://www.rapidly.co/wp-content/themes/exponentially/assets/images/favicon-32.png",
+  "icon": "https://raw.githubusercontent.com/Exponentially-Platform/Rapidly-MCP/main/plugins/rapidly/assets/icon.png",
   "identifier": "rapidly",
   "name": "Rapidly",
   "tags": [

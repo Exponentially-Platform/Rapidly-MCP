@@ -16,7 +16,7 @@ Use [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp) for onboarding.
 
 ## I lost the personal token
 
-Rapidly can't show the old token again because it stores only the hash. Revoke the token in Rapidly and create a replacement.
+Rapidly can't show the old token again because it stores only the hash. Sign in to [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp), revoke the token under **Personal MCP token** and create a replacement.
 
 ## Codex app can't see the personal-token connection
 
@@ -24,7 +24,7 @@ The token-page route is designed for Codex CLI launched from the configured term
 
 ## Claude Code hasn't started OAuth
 
-Start an interactive Claude Code session, run `/mcp`, select Rapidly and complete the authentication flow. Current Claude Code handles remote-server OAuth from the `/mcp` panel rather than a shell login subcommand.
+Run `claude mcp login rapidly` in a terminal, or start Claude Code, run `/mcp`, select Rapidly and complete the sign-in. Choose the intended team and select **Allow access**.
 
 ## The run stopped before the build prompt
 
@@ -34,11 +34,11 @@ Ask the agent:
 Continue the Rapidly idea at [project link or project ID]. Do not create a new idea.
 ```
 
-Use the project link or ID from Rapidly's last receipt. Rapidly saves each completed stage, and a retry should resume from the first missing stage without another project, experiment set or idea charge. If it doesn't, report the agent, version, project link and last completed stage. Don't expose tokens or private continuation data.
+Use the project link or ID from Rapidly's last receipt. Given a link, the agent finds the project ID with `list_ideas`. Rapidly saves each completed stage, and a retry should resume from the first missing stage without another project, experiment set or idea charge. If it doesn't, report the agent, version, project link and last completed stage. Don't expose tokens or private continuation data.
 
 ## I have used all five trial ideas
 
-The five-idea trial counts new ideas. The Canvas, hypothesis and experiment stages for an existing idea don't each count again. For more ideas, email [hello@rapidly.co](mailto:hello@rapidly.co) to discuss the right next step for your team.
+The five-idea trial counts new ideas. The Canvas, hypothesis and experiment stages for an existing idea don't each count again. If you ask `find_ideas` for more ideas than you have left, Rapidly refuses with `allowance_insufficient`, charges nothing and says how many are left. For more ideas, email [hello@rapidly.co](mailto:hello@rapidly.co) to discuss the right next step for your team.
 
 ## Contact support
 

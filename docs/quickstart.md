@@ -26,31 +26,35 @@ codex plugin add rapidly@rapidly
 
 ## New customer with a personal token
 
-Open [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp). Enter your name, email and team name. Rapidly creates the account and team, then shows the token once.
+New to Rapidly and using ChatGPT or Claude? You don't need a token. Connect from Rapidly's listing (see below) and create your account when Rapidly opens.
+
+For Codex CLI or Claude Code, open [rapidly.co/rapidly-mcp](https://www.rapidly.co/rapidly-mcp). Start the setup in a terminal first, so it is waiting when the token appears. Then enter your name, email and team name. Rapidly creates the account and team, then shows the token once.
 
 Codex supports both connection paths. A new user can connect Codex CLI with the personal token below. OAuth is the tested route for the Codex app and is also available to Codex CLI.
 
 ### Codex CLI
 
-1. Choose **Copy Codex setup** on the token page.
-2. Paste it into a fresh Bash or Zsh terminal and press Enter.
-3. When prompted, return to the page and choose **Copy token**.
-4. Paste the token into the terminal and press Enter.
+1. Choose **Copy Codex setup** on the page.
+2. Paste it into a fresh Bash or Zsh terminal and press Enter. Leave it waiting for your token.
+3. On the page, enter your name, email and team name and select **Create personal token**.
+4. Choose **Copy token**, paste the token into the terminal and press Enter.
 
 The supplied setup keeps the token in the current terminal environment, registers Rapidly using `--bearer-token-env-var RAPIDLY_MCP_TOKEN`, and opens Codex. It does not write the token into the command or repository.
 
 ### Claude Code
 
-1. Choose **Copy Claude setup** on the token page.
-2. Paste it into a fresh terminal and press Enter.
-3. When prompted, choose **Copy token** on the page.
-4. Paste the token into the terminal and press Enter.
+1. Choose **Copy Claude setup** on the page.
+2. Paste it into a fresh Bash or Zsh terminal and press Enter. Leave it waiting for your token.
+3. On the page, enter your name, email and team name and select **Create personal token**.
+4. Choose **Copy token**, paste the token into the terminal and press Enter.
 
 The supplied setup registers Rapidly at user scope with an environment-backed Authorization header, then opens Claude Code. The token is not written into the project configuration.
 
+The copy-ready setups work in Bash or Zsh on macOS and Linux. On Windows, set an environment variable named `RAPIDLY_MCP_TOKEN`, then add the MCP address as an HTTP server that sends it as a bearer token.
+
 ## OAuth connection
 
-Existing Rapidly team members can approve a named team through OAuth. The tested Codex app route also works for a new `/rapidly-mcp` account.
+OAuth works for existing Rapidly team members, who choose their team and approve access. If you don't have an account yet, you can create one when Rapidly opens. No personal token or team ID is needed.
 
 ### Codex app
 
@@ -77,9 +81,10 @@ For a personal token, use the copy-ready setup on the Rapidly token page instead
 
 ```bash
 claude mcp add --transport http --scope user rapidly https://www.rapidly.co/mcp
+claude mcp login rapidly
 ```
 
-Start Claude Code and run `/mcp`. Select Rapidly, complete the OAuth sign-in, choose the intended team and select **Allow access**. Then start a new conversation.
+The second command starts the OAuth sign-in. Choose the intended team and select **Allow access**, then start a new Claude Code conversation. You can also sign in from Claude Code's `/mcp` panel: select Rapidly and follow the prompts.
 
 ### Claude
 
@@ -133,7 +138,7 @@ Start a fresh conversation and ask:
 Ask Rapidly to find one idea for [company name] using [website URL]. Focus on [optional customer, problem or opportunity].
 ```
 
-A working connection should return one idea with sources and offer the next Rapidly step.
+A working connection should return one saved idea, with the public sources Rapidly used and a link to the idea, and offer the next Rapidly step. Each new idea uses one idea from your allowance.
 
 You can also start with your own idea:
 
