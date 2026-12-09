@@ -12,9 +12,9 @@ A test only helps if the result is written down against the idea and someone mak
 1. Find the idea. If the user gives a project ID, use it. If they give a Rapidly link or a name, call `list_ideas` and match the link to `project_url`, or the name to `title`, to get the `project_id`. Confirm with the user if more than one idea could match.
 2. Call `get_idea` with the `project_id`. Find the experiment they ran in `experiments` and note its `experiment_id`. Results can only be added to the idea's current experiment set.
 3. Get the facts of what happened: how many people saw the test, how many took the action, over what dates, and anything unusual. Ask for the numbers if the user only gives an impression.
-4. Call `record_test_result` with the `experiment_id` and an `observation` of what actually happened. Where there are counts, add `numerator` (people who took the action) and `denominator` (people who saw the test), and `occurred_at` as a date such as 2026-11-05. With whole-number counts, Rapidly marks the experiment complete and works out whether it passed its pass mark. If a number was wrong earlier, record a correction: send `corrects_evidence_id` with the `evidence_id` of the earlier result from `get_idea`'s `active_evidence`. Never invent evidence.
+4. Call `record_test_result` with the `experiment_id` and an `observation` of what actually happened. Where there are counts, add `numerator` (people who took the action) and `denominator` (people who saw the test), and `occurred_at` as a date such as 2026-11-05. With whole-number counts, Rapidly marks the experiment complete and works out whether it met its target. If a number was wrong earlier, record a correction: send `corrects_evidence_id` with the `evidence_id` of the earlier result from `get_idea`'s `active_evidence`. Never invent evidence.
 5. Call `decide_idea` with the `project_id`. Rapidly saves an advisory recommendation, `continue`, `change` or `stop`, with its interpretation and reasoning.
-6. Show the user the result against the pass mark set before the test, Rapidly's recommendation and its reasoning, and the idea's link, `project.project_url`.
+6. Show the user the result against the target set before the test, Rapidly's recommendation and its reasoning, and the idea's link, `project.project_url`.
 
 ## What to tell the user
 

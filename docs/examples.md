@@ -60,7 +60,7 @@ After the test has run, bring back what happened:
 Record this result in Rapidly for [idea name or link]: [number] of [number] visitors [took the action] between [start date] and [end date]. Then ask Rapidly whether to continue, change or stop.
 ```
 
-Rapidly appends the result to the experiment without overwriting earlier results. With a count of people who acted out of people who saw the test, it also marks the experiment complete and works out whether it passed its pass mark. It then saves an advisory continue, change or stop recommendation with its reasoning. The team makes the decision. Rapidly doesn't stop or close the idea on its own.
+Rapidly appends the result to the experiment without overwriting earlier results. With a count of people who acted out of people who saw the test, it also marks the experiment complete and works out whether it met its target. It then saves an advisory continue, change or stop recommendation with its reasoning. The team makes the decision. Rapidly doesn't stop or close the idea on its own.
 
 ## Review a team portfolio
 
@@ -72,4 +72,4 @@ The result should explain the evidence gaps, uncertainty and rationale for every
 
 ## Check every generated claim
 
-Open the returned sources. Review proposed targets, customer facts and experiment thresholds before using them as evidence or decision rules.
+Open the returned sources. Review proposed targets and customer facts before using them as evidence or decision rules.

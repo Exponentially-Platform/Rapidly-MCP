@@ -13,7 +13,7 @@ Most teams have more ideas than time to test them. Rapidly compares the ideas th
 2. Show the user the recommended idea, the evidence gap it closes and why it ranked first. Include the runner-up and what would change the order. Give the link to each idea you name, `project.project_url`.
 3. If the user agrees, follow the candidate's `next_call`:
    - `test_idea`: the idea's Canvas, hypothesis or experiments aren't finished. Continue with the `test-an-idea` skill and its `project_id`.
-   - `get_idea`: the recommended experiment is ready to run. Show its build prompt and pass mark so the team can run it.
+   - `get_idea`: the recommended experiment is ready to run. Show its build prompt and target so the team can run it.
    - `decide_idea`: new results haven't been interpreted yet. Continue with the `record-a-test-result` skill from the decision step.
 
 ## What to tell the user

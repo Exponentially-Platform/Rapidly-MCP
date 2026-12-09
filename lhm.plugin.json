@@ -3,7 +3,7 @@
   "authorUrl": "https://www.rapidly.co",
   "category": "productivity",
   "cloudEndpoint": "https://www.rapidly.co/mcp",
-  "description": "Test ideas before building. Rapidly turns an idea into a Lean Canvas, measurable hypothesis, pass mark, and the smallest Pretotyping experiment worth running.",
+  "description": "Test ideas before building. Rapidly turns an idea into a Lean Canvas, measurable hypothesis, target, and the smallest Pretotyping experiment worth running.",
   "homepage": "https://www.rapidly.co/rapidly-mcp",
   "icon": "https://raw.githubusercontent.com/Exponentially-Platform/Rapidly-MCP/main/plugins/rapidly/assets/icon.png",
   "identifier": "rapidly",

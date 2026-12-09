@@ -87,7 +87,7 @@ When the user comes back with what customers did:
 1. Call `get_idea` with the `project_id` to find the `experiment_id` of the test they ran.
 2. Call `record_test_result` with that `experiment_id`, an `observation` of what actually happened and, where there are numbers, a `numerator` and `denominator` (for example 12 sign-ups from 240 visitors). Never invent evidence.
 3. Call `decide_idea` with the `project_id`. Rapidly saves an advisory recommendation to continue, change or stop, with its interpretation and reasoning.
-4. Show the user the result against the pass mark, the recommendation and the idea's `project_url`.
+4. Show the user the result against the target, the recommendation and the idea's `project_url`.
 
 Use `https://www.rapidly.co/mcp/?catalog=advanced` only when the user explicitly wants direct Canvas, hypothesis or experiment-stage control.
 
