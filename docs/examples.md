@@ -72,4 +72,4 @@ The result should explain the evidence gaps, uncertainty and rationale for every
 
 ## Check every generated claim
 
-Open the returned sources. Review proposed targets, customer facts and experiment targets before using them as evidence or decision rules.
+Open the returned sources. Review proposed targets and customer facts before using them as evidence or decision rules.
