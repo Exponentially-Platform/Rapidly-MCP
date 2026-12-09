@@ -40,8 +40,8 @@ The page follows Rapidly's build prompt:
 
 ## What happened here
 
-Rapidly chose the experiment and defined the behaviour and proposed pass mark. The agent built only the booking form Rapidly requested.
+Rapidly chose the experiment and defined the behaviour and proposed target. The agent built only the booking form Rapidly requested.
 
-The threshold is a proposal for review, not a measured result. No customer bookings were collected, so this is a designed experiment, not validation.
+The target is a proposal for review, not a measured result. No customer bookings were collected, so this is a designed experiment, not validation.
 
 To run the experiment, upload `booking-page.html` to simple static hosting and use its URL in the LinkedIn post or direct messages. Record the numerator and denominator in Rapidly for calculation, interpretation and the GO/NO-GO decision.
