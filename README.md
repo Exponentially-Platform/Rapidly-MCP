@@ -71,6 +71,8 @@ In Cursor, the repository carries a [Cursor marketplace manifest](.cursor-plugin
 
 The plugin lives in [plugins/rapidly](plugins/rapidly), which Codex, ChatGPT and Cursor read. Claude Code installs from [plugins/rapidly-claude](plugins/rapidly-claude), which holds only the files Claude reads, as Claude's plugin directory asks. Its skills, `.mcp.json` and icon are copies: edit them in `plugins/rapidly`, then run [`scripts/sync-claude-plugin.sh`](scripts/sync-claude-plugin.sh). Its `--check` option fails if the two folders differ. [`scripts/package-openai-plugin.sh`](scripts/package-openai-plugin.sh) builds the ZIP for OpenAI's plugin directory. The ZIP takes the published plugin's package name and drops `mcp.json`'s auth block, because OpenAI requires both for an update. An optional second argument merges the reviewer test cases and release notes, which are kept outside this public repo.
 
+Run `node scripts/check-manifests.mjs` to check every JSON manifest (it parses, has its format's required fields, and the three plugin manifests share one version); CI runs it on every pull request and push to `main`.
+
 ## Connect Rapidly
 
 ### If you're new to Rapidly
