@@ -9,9 +9,9 @@ Most teams have more ideas than time to test them. Rapidly compares the ideas th
 
 ## Run it
 
-1. Call `choose_next_idea`. It reads the team's saved ideas without changing them, by default the 50 most recently updated. It returns `selected_project` and every candidate with its scores, `evidence_gaps`, `uncertainty`, `rationale` and a suggested `next_call`.
+1. Call `choose_next_idea`. It reads the team's saved ideas without changing them, by default the 50 most recently updated. It returns `selected_project` and every candidate with its scores, `evidence_gaps`, `uncertainty`, `rationale` and the step it would take next.
 2. Show the user the recommended idea, the evidence gap it closes and why it ranked first. Include the runner-up and what would change the order. Give the link to each idea you name, `project.project_url`.
-3. If the user agrees, follow the candidate's `next_call`:
+3. Say which step the idea needs next, and take it if the user agrees:
    - `test_idea`: the idea's Canvas, hypothesis or experiments aren't finished. Continue with the `test-an-idea` skill and its `project_id`.
    - `get_idea`: the recommended experiment is ready to run. Show its build prompt and target so the team can run it.
    - `decide_idea`: new results haven't been interpreted yet. Continue with the `record-a-test-result` skill from the decision step.
