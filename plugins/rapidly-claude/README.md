@@ -21,7 +21,11 @@ When Claude calls a Rapidly tool, the content of that call goes to Rapidly and i
 - a company name and website, when you ask for new ideas;
 - the test results you choose to record.
 
-The plugin sends it nowhere else. To do the work, Rapidly's service uses an AI model provider and, for some tools, public web search, as the privacy policy describes. The plugin doesn't read your files or your other conversations. Please leave customers' personal data out of what you record. See the [privacy policy](https://www.rapidly.co/privacy) and [terms](https://www.rapidly.co/terms).
+The plugin sends it nowhere else. Rapidly's service passes it to OpenAI, whose models write Rapidly's answers (see below), and for some tools to OpenAI's web search, as the privacy policy describes. The plugin doesn't read your files or your other conversations. Please leave customers' personal data out of what you record. See the [privacy policy](https://www.rapidly.co/privacy) and [terms](https://www.rapidly.co/terms).
+
+## Who writes the answers
+
+Rapidly's answers are written by another AI model: OpenAI's, which OpenAI runs. When Claude calls a Rapidly tool, Rapidly's service sends your request to OpenAI's model, and the Lean Canvas, hypothesis, experiments and recommendations it returns are that model's work. Claude then shows you the result.
 
 ## Try it
 

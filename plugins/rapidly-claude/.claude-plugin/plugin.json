@@ -1,8 +1,8 @@
 {
   "name": "rapidly",
   "displayName": "Rapidly",
-  "version": "2.1.5",
-  "description": "Test the idea before you build it. Rapidly turns an idea into a Lean Canvas, a measurable hypothesis and Pretotyping experiments, then returns a build prompt for the smallest test worth running.",
+  "version": "2.1.6",
+  "description": "Test the idea before you build it. Rapidly turns an idea into a Lean Canvas, a measurable hypothesis and Pretotyping experiments, then returns a build prompt for the smallest test worth running. Its answers are written by OpenAI's models, which OpenAI runs.",
   "author": {
     "name": "Exponentially",
     "email": "hello@rapidly.co",
