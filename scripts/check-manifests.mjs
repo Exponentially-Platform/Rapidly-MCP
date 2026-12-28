@@ -13,7 +13,7 @@
 // Version rule. One plugin release is shipped three ways, and these must carry the same version:
 //   plugins/rapidly/plugin.json                       (Codex, ChatGPT)
 //   plugins/rapidly/.cursor-plugin/plugin.json        (Cursor)
-//   plugins/rapidly-claude/.claude-plugin/plugin.json (Claude Code)
+//   plugins/claude/.claude-plugin/plugin.json (Claude Code)
 // Why: every plugin version bump (2.1.0 to 2.1.3, pull requests 9, 10, 22 and 23) moved all of
 // them together, and scripts/sync-claude-plugin.sh --check already demands it. A marketplace
 // entry that states a version must match the plugin it points at.
@@ -31,7 +31,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RELEASE = [
   "plugins/rapidly/plugin.json",
   "plugins/rapidly/.cursor-plugin/plugin.json",
-  "plugins/rapidly-claude/.claude-plugin/plugin.json",
+  "plugins/claude/.claude-plugin/plugin.json",
 ];
 
 const MCP_REGISTRY_SCHEMA = /^https:\/\/static\.modelcontextprotocol\.io\/schemas\/[\w.-]+\/server\.schema\.json$/;
@@ -149,12 +149,12 @@ const KINDS = {
     kind: "Cursor plugin",
     check: (json) => requireStrings(json, ["name"]),
   },
-  "plugins/rapidly-claude/.claude-plugin/plugin.json": {
+  "plugins/claude/.claude-plugin/plugin.json": {
     kind: "Claude Code plugin",
     check: (json) => requireStrings(json, ["name"]),
   },
   "plugins/rapidly/.mcp.json": { kind: "Cursor MCP config", check: (json) => checkMcpServers(json) },
-  "plugins/rapidly-claude/.mcp.json": { kind: "Claude Code MCP config", check: (json) => checkMcpServers(json) },
+  "plugins/claude/.mcp.json": { kind: "Claude Code MCP config", check: (json) => checkMcpServers(json) },
   ".claude-plugin/marketplace.json": {
     kind: "Claude Code marketplace",
     check: (json) => [

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keep plugins/rapidly-claude, the folder Claude Code installs and Claude's plugin directory
+# Keep plugins/claude, the folder Claude Code installs and Claude's plugin directory
 # reviews, in step with plugins/rapidly, the folder Codex, ChatGPT and Cursor read.
 #
 # Claude's directory accepts only the files Claude reads from a plugin folder that isn't from a
@@ -7,7 +7,7 @@
 # with its auth block) or the other tools' manifests. Its skills, .mcp.json and icon are copies.
 # Edit them in plugins/rapidly, then run this script.
 #
-# Two files are Claude's own and are edited in plugins/rapidly-claude: README.md, and
+# Two files are Claude's own and are edited in plugins/claude: README.md, and
 # skills/setup/SKILL.md, which covers only Claude's OAuth sign-in. Claude's directory refuses
 # a plugin that handles access keys or sends Claude to another tool's instructions.
 #
@@ -17,7 +17,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 source_dir="$repo_root/plugins/rapidly"
-claude_dir="$repo_root/plugins/rapidly-claude"
+claude_dir="$repo_root/plugins/claude"
 
 version_of() {
   python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$1"
@@ -39,9 +39,9 @@ if [[ "${1:-}" == "--check" ]]; then
     fi
   done
   if [[ $status -ne 0 ]]; then
-    echo "plugins/rapidly-claude is out of step. Run scripts/sync-claude-plugin.sh." >&2
+    echo "plugins/claude is out of step. Run scripts/sync-claude-plugin.sh." >&2
   else
-    echo "plugins/rapidly-claude matches plugins/rapidly."
+    echo "plugins/claude matches plugins/rapidly."
   fi
   exit $status
 fi
@@ -55,4 +55,4 @@ done
 cp "$source_dir/.mcp.json" "$claude_dir/.mcp.json"
 cp "$source_dir/assets/icon.png" "$claude_dir/.claude-plugin/icon.png"
 find "$claude_dir" -name .DS_Store -delete
-echo "Copied skills (but setup), .mcp.json and the icon into plugins/rapidly-claude."
+echo "Copied skills (but setup), .mcp.json and the icon into plugins/claude."
