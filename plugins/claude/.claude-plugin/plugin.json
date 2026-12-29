@@ -1,12 +1,12 @@
 {
   "name": "rapidly",
-  "displayName": "Rapidly",
-  "version": "2.1.6",
+  "displayName": "Rapidly Idea Testing",
+  "version": "2.1.7",
   "description": "Test the idea before you build it. Rapidly turns an idea into a Lean Canvas, a measurable hypothesis and Pretotyping experiments, then returns a build prompt for the smallest test worth running. Its answers are written by OpenAI's models, which OpenAI runs.",
   "author": {
-    "name": "Exponentially",
+    "name": "Rapidly",
     "email": "hello@rapidly.co",
-    "url": "https://www.exponentially.com/rapidly"
+    "url": "https://www.rapidly.co/"
   },
   "homepage": "https://www.rapidly.co/rapidly-mcp",
   "repository": "https://github.com/Exponentially-Platform/Rapidly-MCP",
